@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyperion · Cyrus Kuhlmann</title>
+  <meta name="description" content="A 1v1 Rocket League bot trained from scratch by self-play on one PC. Watch one of its matches.">
+  <meta property="og:title" content="Hyperion · Cyrus Kuhlmann">
+  <meta property="og:description" content="A 1v1 Rocket League bot trained from scratch by self-play on one PC. Watch one of its matches.">
+  <meta property="og:image" content="https://cyruskuhlmann.com/projects/hyperion/replay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="top">
+    <nav aria-label="Site">
+      <a href="/">Cyrus Kuhlmann</a>
+      <a href="/projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Hyperion</h1>
+    <p class="lede">A 1v1 Rocket League bot that starts out knowing nothing and learns by playing itself, on one home PC.</p>
+
+    <figure class="wide">
+      <div class="replay">
+        <canvas role="img" aria-label="Replay of a Rocket League match between two copies of Hyperion, which ended 4 to 4"></canvas>
+        <div class="score" aria-hidden="true">
+          <div style="--team:var(--blue)"><b>0</b><div class="bar"><i></i></div></div>
+          <div class="clock">0:00</div>
+          <div style="--team:var(--orange)"><b>0</b><div class="bar"><i></i></div></div>
+        </div>
+        <div class="goal" aria-hidden="true"></div>
+      </div>
+      <div class="controls">
+        <button id="play" type="button">Play</button>
+        <div class="seek"><input id="seek" type="range" min="0" value="0" aria-label="Position in the match"></div>
+        <label>View
+          <select id="view">
+            <option value="side">From the side</option>
+            <option value="above">From above</option>
+            <option value="0">Behind blue</option>
+            <option value="1">Behind orange</option>
+          </select>
+        </label>
+        <label>Speed
+          <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <figcaption>A real match in Rocket League, drawn from its log: Hyperion against itself on 24 December 2026, after one hour of training. The bars under the score show boost, the dots above the slider are goals. Cars are drawn larger than life in the first two views.</figcaption>
+    </figure>
+
+    <p>That hour was 955 million decisions, which is about two years at the wheel. Hyperion makes 15 decisions a second. For each one it reads 411 numbers about the cars, the ball and the boost pads, and picks one of 150 ways to use the controls.</p>
+    <p>I set a few rules. It never sees human play. In matches it is paid for goals and nothing else, apart from a pull toward the ball and the goal that fades out early on. And what plays in the game is one neural network, with no scripted moves. It runs through <a href="https://rlbot.org/">RLBot</a>, in offline matches only.</p>
+
+    <h2>Two years at the wheel in an hour</h2>
+    <p>Hyperion follows two earlier bots of mine, Aegis and Prometheus (no relation to <a href="/projects/prometheus/">the game</a>). Both simulated the game’s physics on the processor, which kept the graphics card waiting. Hyperion runs everything on the graphics card, an RTX 3080 Ti: 8,192 matches at once, together with the learning.</p>
+    <figure>
+      <p class="note" id="speed-title">Decisions learned from per second, on the same PC</p>
+      <dl class="bars" aria-labelledby="speed-title">
+        <dt>Aegis</dt><dd style="--v:.098">26,000</dd>
+        <dt>Prometheus</dt><dd style="--v:.245">65,000</dd>
+        <dt>Hyperion</dt><dd style="--v:1">265,000</dd>
+      </dl>
+      <figcaption>Hyperion’s figure is the slower of two long runs. The faster one averaged 288,000.</figcaption>
+    </figure>
+
+    <h2>Is the simulator the same game?</h2>
+    <p>A bot trained in a simulator learns that simulator, faults included. One of my earlier bots lost a match 0–16 because a single flag about its flip was wrong. So before training Hyperion I had two scripted cars play 296 short situations in the real game, then gave the simulators the same starts and the same inputs.</p>
+    <div class="scroll">
+      <table>
+        <caption>How far the simulated car is from the real one after a second</caption>
+        <thead><tr><th scope="col">Situation</th><th scope="col" class="n">RocketSim, used before</th><th scope="col" class="n">RocketGPU, used now</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wavedashes</th><td class="n">27.3</td><td class="n">0.00</td></tr>
+          <tr><th scope="row">Speedflips</th><td class="n">24.3</td><td class="n">0.02</td></tr>
+          <tr><th scope="row">Aerial hits</th><td class="n">23.3</td><td class="n">0.00</td></tr>
+          <tr><th scope="row">Dodges</th><td class="n">12.8</td><td class="n">0.00</td></tr>
+          <tr><th scope="row">Driving on walls</th><td class="n">12.2</td><td class="n">0.09</td></tr>
+          <tr><th scope="row">Flying</th><td class="n">9.6</td><td class="n">0.00</td></tr>
+          <tr><th scope="row">Driving</th><td class="n">5.8</td><td class="n">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Median distance in the game’s own units. A car is about 118 long.</p>
+    <p>The match at the top of this page was the second test. For each of its 3,420 decisions I let the simulator play the same moment. The network’s first choice was the same in 98.8% of them.</p>
+
+    <h2>Learning the hard moves</h2>
+    <p>Two copies of a beginner never show each other an aerial. My earlier bots had a list of drills for that, one per move, and the moves faded once the drills stopped. Hyperion has no list. Beside its matches it practises three kinds of task, from the first minute on:</p>
+    <ul>
+      <li><strong>Reach</strong> a point in time, at the right speed. The point can be on the floor, on a wall, on the ceiling or in the air.</li>
+      <li><strong>Strike</strong> the ball so that it leaves in a given direction, at a given speed, from a given height.</li>
+      <li><strong>Demolish</strong> the other car.</li>
+    </ul>
+    <p>The known moves are what solves the harder ones. With little time and little boost, the way to arrive is a speedflip or a wavedash. A ball high up needs an aerial. As the bot gets better at a kind of task, that task gets harder, so there is always something it can only just do.</p>
+    <figure>
+      <p class="note">The first hour of training: the tasks get harder, and it keeps up</p>
+      <div class="legend"><span style="--c:var(--blue)">Difficulty of the tasks</span><span style="--c:var(--orange)">Strikes that succeed</span><span style="--c:var(--green)">Reaches that succeed</span></div>
+      <div class="chart" id="hour"></div>
+      <figcaption>Averages over each minute. Difficulty is the average over all kinds of task, where 100% is the hardest setting.</figcaption>
+      <details><summary>Show the numbers</summary><div class="scroll" id="hour-table"></div></details>
+    </figure>
+
+    <h2>The network</h2>
+    <p>The network is small, about 4.5 million parameters, because a bigger one would learn from fewer games. I compared designs by what they learned in the same time on the graphics card. The best used gated blocks, which multiply their inputs together. That suits questions like “is the ball on my left while the other car is upside down?”. A small memory lets it carry a plan over from one decision to the next.</p>
+    <figure>
+      <svg class="diagram" viewBox="0 0 470 156" role="img" aria-label="Diagram of the network: 411 inputs go through a linear layer and two gated blocks. A memory of 256 numbers branches off and is added back. After a third gated block there are three outputs: one of 150 actions, the value of the match, and the value of the task.">
+        <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6f675c"/></marker></defs>
+        <g fill="none" stroke="#6f675c" marker-end="url(#tip)"><path d="M28 62H44"/><path d="M98 62H112"/><path d="M166 62H180"/><path d="M234 62H252"/><path d="M207 84V104"/><path d="M252 124H262V73"/><path d="M272 62H288"/><path d="M342 62L366 28"/><path d="M342 62H366"/><path d="M342 62L366 96"/></g>
+        <g fill="#fbf8f2" stroke="#1c1915"><rect x="44" y="40" width="54" height="44" rx="2"/><rect x="112" y="40" width="54" height="44" rx="2"/><rect x="180" y="40" width="54" height="44" rx="2"/><rect x="288" y="40" width="54" height="44" rx="2"/><circle cx="262" cy="62" r="10"/></g>
+        <rect x="162" y="104" width="90" height="40" rx="2" fill="#d5dfe6" stroke="#1c1915"/>
+        <g text-anchor="middle"><text class="strong" x="71" y="66">linear</text><text class="strong" x="139" y="66">gated</text><text class="strong" x="207" y="66">gated</text><text class="strong" x="315" y="66">gated</text><text class="strong" x="262" y="66">+</text><text class="strong" x="207" y="128">memory, 256</text></g>
+        <text class="strong" x="0" y="59">411</text><text x="0" y="73">in</text>
+        <text class="strong" x="371" y="31">1 of 150 actions</text><text class="strong" x="371" y="66">match value</text><text class="strong" x="371" y="101">task value</text>
+      </svg>
+      <figcaption>Each block is 512 numbers wide. The two values are its guesses at how the match and the current practice task will turn out.</figcaption>
+    </figure>
+
+    <h2>Where it stands</h2>
+    <p>After its first hour Hyperion beat an untrained network 535 to 0 per hour of play. That shows it learns, not that it is good: so far it has only met itself and untrained networks.</p>
+    <p>As of 24 December 2026, eight versions of the design are training for the same time each and then playing each other. They answer three questions: whether the memory helps, whether the practice tasks help, and whether judging a position needs a network of its own. The best design goes on to a long run: 20 billion decisions first, which takes about a day, and then on towards 100 billion. To take over from Prometheus it has to beat it, and do at least as well as it does against Nexto, a strong bot by other people that I use only as a yardstick.</p>
+
+    <p class="note">Hyperion trains in <a href="https://github.com/thecosmicskye/RocketGPU">RocketGPU</a> by thecosmicskye, with a few fixes of mine. Its predecessors used <a href="https://github.com/ZealanL/RocketSim">RocketSim</a> by ZealanL. Rocket League is a game by Psyonix, which has nothing to do with this project.</p>
+  </main>
+
+  <script src="replay.js"></script>
+  <script src="hour.js"></script>
+</body>
+</html>

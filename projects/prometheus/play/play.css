@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120a06;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+  color: #f6e3c8;
+  font: 1rem/1.4 "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  background: linear-gradient(rgba(18, 8, 4, 0.1), rgba(18, 8, 4, 0.72)), url("cover.jpg") center / cover, #120a06;
+}
+#cover[data-state="ready"], #cover[data-state="loading"] { place-content: end center; padding-bottom: 9vh; }
+#cover[data-state="playing"] { display: none; }
+#cover[data-state="paused"] { background: rgba(14, 7, 4, 0.66); cursor: pointer; }
+
+#cover > div { display: none; }
+#cover[data-state="ready"] > .for-ready,
+#cover[data-state="loading"] > .for-loading,
+#cover[data-state="paused"] > .for-paused,
+#cover[data-state="failed"] > .for-failed { display: block; }
+
+p { margin: 0; }
+.big { font-size: 2rem; }
+.needs, .touch { margin-top: 1rem; text-shadow: 0 1px 6px #120a06; }
+.touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .needs { display: none; }
+  .touch { display: block; }
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+button {
+  padding: 0.7em 1.8em;
+  border: 1px solid #f0b56a;
+  border-radius: 2px;
+  background: #d9682b;
+  color: #180b05;
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+button:hover { background: #ee7d3a; }
+button.quiet { background: rgba(18, 8, 4, 0.72); color: #f6e3c8; }
+button.quiet:hover { background: rgba(60, 26, 12, 0.85); }
+button:focus-visible { outline: 2px solid #fff3dc; outline-offset: 3px; }
+
+.bar {
+  width: min(18rem, 60vw);
+  height: 3px;
+  background: linear-gradient(#f0b56a, #f0b56a) left / calc(var(--loaded, 0) * 100%) 100% no-repeat rgba(246, 227, 200, 0.25);
+}

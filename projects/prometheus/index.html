@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prometheus · Cyrus Kuhlmann</title>
+  <meta name="description" content="A 2D boss fight written in Rust, playable in the browser. Every image and sound is made by code.">
+  <meta property="og:title" content="Prometheus · Cyrus Kuhlmann">
+  <meta property="og:description" content="A 2D boss fight written in Rust, playable in the browser. Every image and sound is made by code.">
+  <meta property="og:image" content="https://cyruskuhlmann.com/projects/prometheus/storm.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="top">
+    <nav aria-label="Site">
+      <a href="/">Cyrus Kuhlmann</a>
+      <a href="/projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Prometheus</h1>
+    <p class="lede">A 2D boss fight written in Rust. Every image and every sound in it is made by code: there are no art files and no audio files.</p>
+
+    <figure class="wide">
+      <iframe class="game" src="play/" title="Prometheus, playable" allow="autoplay; fullscreen; gamepad"></iframe>
+      <figcaption>Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, jump with <kbd>Space</kbd>, strike with <kbd>J</kbd>, dash with <kbd>L</kbd>, parry with <kbd>I</kbd>. All the controls are <a href="#controls">below</a>. You can also <a href="play/">open the game on its own page</a>.</figcaption>
+    </figure>
+
+    <p>You are the Kindled, a clay figure that Prometheus shaped and lit with the fire he stole. On the peak of Kaukasos the Titan hangs in chains, and every dawn Aethon, the eagle of Zeus, comes to eat his liver. You are there to stop it.</p>
+
+    <h2>Three acts</h2>
+    <div class="acts wide">
+      <figure>
+        <img src="dawn.jpg" width="1600" height="900" loading="lazy" alt="Act one: black silhouettes against an orange sky with a rayed sun.">
+        <h3>Dawn</h3>
+        <p>Black-figure pottery: black silhouettes on fired-orange clay.</p>
+      </figure>
+      <figure>
+        <img src="storm.jpg" width="1280" height="720" loading="lazy" alt="Act two: dark blue mountains in the rain, with lightning striking beside the player.">
+        <h3>Storm</h3>
+        <p>At two thirds of its health Zeus answers, with lightning on the beat of the music.</p>
+      </figure>
+      <figure>
+        <img src="eclipse.jpg" width="1600" height="900" loading="lazy" alt="Act three: a glowing orange eagle and pillars of fire against a black sky.">
+        <h3>Eclipse</h3>
+        <p>At one third, Aethon devours the Titan’s fire and the pot turns inside out: red figures on black.</p>
+      </figure>
+    </div>
+
+    <h2>How the fight works</h2>
+    <p>I wanted the fight to feel like a dance. Aethon asks a question with a move you can read, you answer with one of your tools, and then there is a gap that belongs to you. Everything that can hurt you announces itself first, with a picture and a sound.</p>
+    <dl class="signal">
+      <dt><i style="--c:#fff"></i></dt>
+      <dd><strong>A white glint</strong> means the blow can be parried. The window is 0.17 seconds.</dd>
+      <dt><i style="--c:#ff4a33"></i></dt>
+      <dd><strong>A red glint</strong> means it can’t. Get out of the way, or dash through it.</dd>
+    </dl>
+    <p>Dash through an attack at the last instant and time slows down. Blows, parries and perfect dodges fill your ember, and a third of it buys a heal or a burst of flame. They also wear down Aethon’s poise, the gold line under its health. When that breaks, Aethon kneels, and your next strike does about six times the usual damage.</p>
+    <p>Touching Aethon never hurts. Only its attacks do. And your hurtbox is much smaller than your drawing, so a hit that looks like a miss is a miss.</p>
+
+    <h3>Every blow lands on the beat</h3>
+    <p>The score runs at 120 beats a minute. When Aethon starts an attack, the game works out when the blow would land, then moves it to the next eighth note you will hear. The music becomes a warning in itself, and two swings become two beats.</p>
+    <figure>
+      <svg class="diagram" viewBox="0 0 420 160" role="img" aria-label="Timeline of one wing blow in each act. The windup starts just after a beat. In act one it would end at 0.52 seconds and is held until the eighth note at 0.75. In acts two and three it would end at 0.48 and 0.45 seconds and is held until the eighth note at 0.5.">
+        <g stroke="#d8cfc0"><path d="M58 20V136"/><path d="M158.0 20V136"/><path d="M258.0 20V136"/><path d="M358.0 20V136"/></g>
+        <g text-anchor="middle"><text x="58" y="154">0 s</text><text x="158.0" y="154">0.25</text><text x="258.0" y="154">0.50</text><text x="358.0" y="154">0.75</text></g>
+        <g><text class="strong" x="0" y="44">Act I</text><text class="strong" x="0" y="82">Act II</text><text class="strong" x="0" y="120">Act III</text></g>
+        <g fill="#6f675c"><rect x="66.0" y="33" width="200.0" height="14"/><rect x="66.0" y="71" width="184.0" height="14"/><rect x="66.0" y="109" width="170.0" height="14"/></g>
+        <g fill="#d8cfc0"><rect x="268.0" y="33" width="90.0" height="14"/><rect x="252.0" y="71" width="6.0" height="14"/><rect x="238.0" y="109" width="20.0" height="14"/></g>
+        <g fill="#cf5a1e" stroke="#f4efe6" stroke-width="2"><circle cx="358.0" cy="40" r="7"/><circle cx="258.0" cy="78" r="7"/><circle cx="258.0" cy="116" r="7"/></g>
+        <text class="strong" x="274.0" y="44">held</text><text x="358.0" y="14" text-anchor="middle">the blow</text>
+      </svg>
+      <figcaption>The same wing blow in each act, started just after a beat. Dark is its own windup of 0.5 seconds, 8% shorter in Act II and 15% shorter in Act III. Light is the wait for the next eighth note.</figcaption>
+    </figure>
+
+    <h3>An opponent that adapts</h3>
+    <p>Aethon has twelve moves and picks the next by weighted chance. Distance matters, and so does what it just did, so it rarely repeats itself. It also has an answer for lazy play. Stand too close and it blows you back with its wings; hover above it and it strikes upward; mash the attack button and it may wrap itself in its wings and punish the next hit. Every few moves it rests, which is your moment to heal if you are brave.</p>
+
+    <h2>Drawn and played by code</h2>
+    <p><strong>The picture.</strong> Aethon’s body is a skeleton posed and painted every frame, with feather fans, jointed legs and scratched-in lines like those on a Greek vase. The scene is drawn in high dynamic range, so a fire’s heart can be brighter than white. Bloom, shafts of light behind the Titan, and film-like colour are added on top.</p>
+    <p><strong>The sound.</strong> All 45 sound effects are synthesised when the game starts. The score is played live and follows the fight: a frame drum and lyre at dawn, rain and a reed pipe in the storm, a war drum and choir in the eclipse.</p>
+    <p><strong>The feel.</strong> The simulation runs in steps of at most 1/120 of a second. A clean hit freezes the world for 0.055 seconds and a parry for 0.11. Small grace periods forgive a jump pressed a moment late or an attack pressed a moment early.</p>
+
+    <h2>How it runs in the browser</h2>
+    <p>The game above is the same Rust code as the desktop version, compiled to WebAssembly. The rendering goes through WebGL 2. The synthesiser is a second WebAssembly module on the browser’s audio thread, and it reports back which moment of the music you are hearing, so blows still land on the beat. The game and its synthesiser come to about 380 KB compressed.</p>
+
+    <h2 id="controls">Controls</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Xbox controller</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Move and aim</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Left stick or D-pad</td></tr>
+          <tr><th scope="row">Jump, and again in the air</th><td><kbd>Space</kbd>, <kbd>K</kbd> or <kbd>Z</kbd></td><td>A</td></tr>
+          <tr><th scope="row">Strike; hold up or down to aim</th><td><kbd>J</kbd> or <kbd>X</kbd></td><td>X</td></tr>
+          <tr><th scope="row">Dash, in eight directions</th><td><kbd>L</kbd>, <kbd>Shift</kbd> or <kbd>C</kbd></td><td>RB or RT</td></tr>
+          <tr><th scope="row">Parry</th><td><kbd>I</kbd> or <kbd>V</kbd></td><td>LB or LT</td></tr>
+          <tr><th scope="row">Heal; hold, costs ember</th><td><kbd>O</kbd> or <kbd>F</kbd></td><td>B</td></tr>
+          <tr><th scope="row">Flame; costs ember</th><td><kbd>U</kbd> or <kbd>G</kbd></td><td>Y</td></tr>
+          <tr><th scope="row">Pause</th><td><kbd>Esc</kbd> or <kbd>P</kbd></td><td>Menu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">To see how the fight is put together, press <kbd>F1</kbd> for hitboxes and <kbd>F2</kbd> for slow motion.</p>
+  </main>
+</body>
+</html>

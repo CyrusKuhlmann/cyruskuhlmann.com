@@ -1,0 +1,15 @@
+# The browser build of PROMETHEUS. The game itself is NOT in here: both crates below compile
+# the unmodified sources in ../../../Boss/src and only swap the parts that talk to the OS.
+[workspace]
+resolver = "3"
+members = ["game", "audio", "shims/webstd", "shims/gilrs", "shims/cpal"]
+
+[patch.crates-io]
+macroquad = { path = "../../../Boss/vendor/macroquad" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
