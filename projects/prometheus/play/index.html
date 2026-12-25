@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play PROMETHEUS · Cyrus Kuhlmann</title>
+  <meta name="description" content="PROMETHEUS, a 2D boss fight written in Rust, running in your browser.">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <canvas id="glcanvas" tabindex="0" aria-label="PROMETHEUS, the game"></canvas>
+
+  <div id="cover" data-state="ready">
+    <div class="for-ready">
+      <div class="buttons">
+        <button id="play" type="button">Play</button>
+        <button id="play-full" type="button" class="quiet">Play full screen</button>
+      </div>
+      <p class="needs">Needs a keyboard or a controller. Has sound.</p>
+      <p class="touch">This needs a keyboard or a controller, so it is best opened on a computer.</p>
+    </div>
+    <div class="for-loading"><div class="bar"></div></div>
+    <div class="for-paused"><p class="big">Paused</p><p>Click to go on</p></div>
+    <p id="status" role="status"></p>
+    <div class="for-failed"><button id="retry" type="button">Try again</button></div>
+  </div>
+
+  <noscript>The game needs JavaScript and WebAssembly.</noscript>
+  <script src="gl.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>
