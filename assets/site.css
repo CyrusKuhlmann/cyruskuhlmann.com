@@ -81,6 +81,8 @@ tbody th { font-weight: 500; }
 thead th { vertical-align: bottom; }
 td.n, th.n { padding-right: 0.5rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 thead th.n { white-space: normal; }
+.n + :is(td, th):not(.n) { padding-left: 1.25rem; }
+.scroll + p:not(.note) { margin-top: 1.1rem; }
 summary { color: var(--muted); font: 0.9rem/1.5 var(--sans); cursor: pointer; }
 details > .scroll { max-height: 20rem; margin-top: 0.5rem; overflow: auto; }
 
