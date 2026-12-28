@@ -1,6 +1,6 @@
 """Turns Hyperion's flight log into the small file the replay on /projects/hyperion/ plays.
 
-    python tools/hyperion_match.py "../Hyperion/realgame/logs/flight_0.npz"
+    python tools/hyperion_match.py "../Hyperion/runs/phase5/real/ladder_1662_0.npz"
 
 The log has every packet of a real Rocket League match (120 a second). This keeps play only
 (no countdowns, no goal replays), at 30 frames a second. Needs numpy.

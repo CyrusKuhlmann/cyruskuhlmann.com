@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Tag · Cyrus Kuhlmann</title>
+  <meta name="description" content="A game of tag with platforming physics. Play the AI, or a friend on the same keyboard.">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="The tag game"></canvas>
+
+  <div id="hud" hidden>
+    <div class="who" style="--c:#5096ff"><b></b><strong></strong><span></span><i></i></div>
+    <div class="clock"><b></b><span></span></div>
+    <div class="who" style="--c:#50ff50"><b></b><strong></strong><span></span><i></i></div>
+    <div class="tools">
+      <button id="thoughts" type="button" aria-pressed="false" title="Show what the AI is weighing up (T)">AI thoughts</button>
+      <button id="pause" type="button" title="Pause (Esc or P)">Pause</button>
+    </div>
+  </div>
+  <p id="big" role="status"></p>
+
+  <div id="touch" hidden>
+    <div><button data-key="left" type="button" aria-label="Left">◀</button><button data-key="right" type="button" aria-label="Right">▶</button></div>
+    <div><button data-key="drop" type="button" aria-label="Drop through a platform">▼</button><button data-key="jump" type="button" aria-label="Jump">▲</button></div>
+  </div>
+
+  <div id="menu">
+    <form id="setup">
+      <h1>Tag</h1>
+      <p>Don’t be IT when time runs out!</p>
+      <fieldset class="kinds">
+        <legend>Who plays</legend>
+        <label><input type="radio" name="kind" value="ai"><span>You vs AI</span></label>
+        <label><input type="radio" name="kind" value="pvp"><span>Two players</span></label>
+        <label><input type="radio" name="kind" value="demo"><span>AI vs AI</span></label>
+      </fieldset>
+      <div class="rows">
+        <label data-for="ai">Difficulty <select name="difficulty"></select></label>
+        <label data-for="demo">Blue <select name="blue"></select></label>
+        <label data-for="demo">Green <select name="green"></select></label>
+        <label>Map <select name="map"><option>Classic</option><option>Canopy</option><option>Foundry</option><option>Glacier</option></select></label>
+        <label>Rules <select name="mode"><option value="buzzer">Buzzer</option><option value="least">Least time</option></select></label>
+        <label>Rounds <select name="bestOf"><option value="1">Single</option><option value="3">Best of 3</option><option value="5">Best of 5</option></select></label>
+        <label>Round time <select name="seconds"><option value="30">30 s</option><option value="60">60 s</option><option value="90">90 s</option><option value="120">2 min</option></select></label>
+        <label>Starts as IT <select name="firstIt"><option value="p1">Blue</option><option value="p2">Green</option><option value="random">Random</option></select></label>
+      </div>
+      <p id="about"></p>
+      <button class="go" type="submit">Play</button>
+      <div class="checks">
+        <label><input type="checkbox" name="sound"> Sound</label>
+        <label><input type="checkbox" name="effects"> Effects</label>
+        <label><input type="checkbox" name="double"> Double jump</label>
+        <button id="full" type="button" class="quiet">Full screen</button>
+      </div>
+    </form>
+
+    <div id="panel" hidden>
+      <h2></h2>
+      <div class="detail"></div>
+      <div class="buttons"></div>
+    </div>
+  </div>
+
+  <noscript>The game needs JavaScript.</noscript>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

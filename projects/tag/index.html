@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag · Cyrus Kuhlmann</title>
+  <meta name="description" content="A game of tag with platforming physics, playable in the browser, against an AI that simulates dozens of futures before every move.">
+  <meta property="og:title" content="Tag · Cyrus Kuhlmann">
+  <meta property="og:description" content="A game of tag with platforming physics, playable in the browser, against an AI that simulates dozens of futures before every move.">
+  <meta property="og:image" content="https://cyruskuhlmann.com/projects/tag/tag.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="top">
+    <nav aria-label="Site">
+      <a href="/">Cyrus Kuhlmann</a>
+      <a href="/projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Tag</h1>
+    <p class="lede">Don’t be IT when time runs out. Play the AI, play a friend on the same keyboard, or watch two AIs chase each other.</p>
+
+    <figure class="wide">
+      <iframe class="game" src="play/" title="Tag, playable" allow="autoplay; fullscreen"></iframe>
+      <figcaption>Run with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys, jump with <kbd>W</kbd>, <kbd>↑</kbd> or <kbd>Space</kbd>, and jump again in the air. Hold the key to jump higher. <kbd>S</kbd> or <kbd>↓</kbd> drops through thin platforms. On a phone there are buttons, and it plays best sideways. You can also <a href="play/">open the game on its own page</a>.</figcaption>
+    </figure>
+
+    <p>One player is IT and runs 33% faster. Touch the other player to pass it on. After a tag nobody can tag again for a second, which is just enough time to get away. Blue blocks make you run faster and orange blocks make you jump higher.</p>
+
+    <h2>How the AI thinks</h2>
+    <p>No level cheats: every AI runs and jumps with the same physics as you. Before each move it does three things.</p>
+    <ul>
+      <li><strong>Imagine.</strong> It makes up plans, which are sequences of key presses for the next 0.7 seconds: up to 90 for itself and 40 for you. It plays them all through the real physics.</li>
+      <li><strong>Compare.</strong> It checks each of its plans against each of yours. If nobody gets tagged, it looks up how good the final positions are.</li>
+      <li><strong>Outguess.</strong> It works out how a clever opponent would mix their options, and picks the plan that holds up best against that. It also keeps track of how predictable you are. If you have habits, it uses them.</li>
+    </ul>
+    <p>Press <kbd>T</kbd> during a match to see this happen. Yellow lines are its own plans and blue lines are the ones it expects from you. The bold ones are the plan it chose and the reply it fears most.</p>
+
+    <h3>It has studied the map</h3>
+    <p>Distance says little in a map full of ledges. So for each map the AI first tried 243 moves from every spot where a player can stand, to learn how long it really takes to get anywhere. From those times it solved the chase as a game between a perfect tagger and a perfect runner. That tells it which places are traps, long before the tagger is near.</p>
+
+    <h2>Five ways to lose</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Level</th><th scope="col" class="n">Sees your moves after</th><th scope="col" class="n">Decides every</th><th scope="col">Character</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Easy</th><td class="n">0.40 s</td><td class="n">0.23 s</td><td>Hesitates, and only judges distance</td></tr>
+          <tr><th scope="row">Normal</th><td class="n">0.25 s</td><td class="n">0.15 s</td><td>Solid, but falls for jukes</td></tr>
+          <tr><th scope="row">Hard</th><td class="n">0.13 s</td><td class="n">0.08 s</td><td>Reads habits, avoids dead ends</td></tr>
+          <tr><th scope="row">Insane</th><td class="n">at once</td><td class="n">0.03 s</td><td>Full strength</td></tr>
+          <tr><th scope="row">Adaptive</th><td class="n">varies</td><td class="n">varies</td><td>Moves between Easy and Insane with your results</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The steps between them are real. In 60-second matches Normal beat Easy in 23 of 24, Hard beat Normal in 24 of 24, and Insane beat Hard in 20 of 24.</p>
+
+    <h2>Planning against learning</h2>
+    <p>Before this AI there was another one: a neural network that learned tag by playing against itself. It is good. It beats Hard in 16 of 24 matches. But the planner on Insane beats it in 32 of 40, and it needs no training on a new map, only a few seconds to study it. The network is part of the desktop version only.</p>
+
+    <h2>How it runs in the browser</h2>
+    <p>The original is written in Python with pygame. For this page I moved the physics, the rules and the planner to plain JavaScript. A test plays the same random key presses through both versions, and over 288,000 steps the players never ended up in different places. The study of each map is done in advance and comes as a file of at most 300 KB.</p>
+  </main>
+</body>
+</html>
