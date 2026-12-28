@@ -13,7 +13,7 @@ there is no build step, and whatever is on the published branch is the site.
 | `assets/site.css` | Styles for every page under `projects/` |
 | `wasm/prometheus/` | How the game is built for the browser |
 | `tools/hyperion_match.py` | Turns one of Hyperion's flight logs into the replay's data |
-| `tools/tag_data.py` | Writes the tag game's maps and AI tables, and checks the browser version against the original |
+| `tools/tag_pack.py` | Packs the tag game for the browser |
 
 To look at it locally, run `python -m http.server` here and open <http://localhost:8000>. Opening the files directly
 does not work, because the pages load their data and the game over HTTP.
@@ -35,14 +35,13 @@ autopilot), `hp=0.5`, `msaa=1` and `scale=0.5` do what they say.
 
 ## Tag in the browser
 
-`projects/tag/play/` is a JavaScript port of the Python game in `../tag_game` (next to this repository), without the
-neural opponent, which needs PyTorch. `core.js` has the physics and rules, `ai.js` the planner, `game.js` everything you
-see. After changing a map or the physics there, run both with the game's own Python:
+The game is the Python code from `../tag_game` (next to this repository), unchanged, run by [Pyodide](https://pyodide.org/).
+After changing the game, pack it again with its own Python; this writes `projects/tag/play/game.zip`:
 
 ```
-../tag_game/.venv/Scripts/python.exe tools/tag_data.py
-../tag_game/.venv/Scripts/python.exe tools/tag_data.py --check
+../tag_game/.venv/Scripts/python.exe tools/tag_pack.py
 ```
 
-The first writes `play/data/`. The second (needs node) plays the same inputs through both versions and compares them.
-A change to the physics or the AI has to be made in the JavaScript by hand; the check shows whether it fits.
+`play/web.py` is the launcher: it replaces the game's loop, threads, window size and save file with what a page has.
+`play/shell.js` loads Python and the game. Pyodide, pygame and NumPy come from the jsDelivr CDN, at the version named there.
+The neural opponent needs PyTorch, so the game leaves it out of its menus here.
