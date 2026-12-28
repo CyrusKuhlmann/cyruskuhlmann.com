@@ -24,7 +24,7 @@
 
     <figure class="wide">
       <iframe class="game" src="play/" title="Tag, playable" allow="autoplay; fullscreen"></iframe>
-      <figcaption>Run with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys, jump with <kbd>W</kbd>, <kbd>↑</kbd> or <kbd>Space</kbd>, and jump again in the air. Hold the key to jump higher. <kbd>S</kbd> or <kbd>↓</kbd> drops through thin platforms. On a phone there are buttons, and it plays best sideways. You can also <a href="play/">open the game on its own page</a>.</figcaption>
+      <figcaption>Run with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys, jump with <kbd>W</kbd>, <kbd>↑</kbd> or <kbd>Space</kbd>, and jump again in the air. Hold the key to jump higher. <kbd>S</kbd> or <kbd>↓</kbd> drops through thin platforms. It is best played on a computer; on a phone there are buttons, and it works best sideways. You can also <a href="play/">open the game on its own page</a>.</figcaption>
     </figure>
 
     <p>One player is IT and runs 33% faster. Touch the other player to pass it on. After a tag nobody can tag again for a second, which is just enough time to get away. Blue blocks make you run faster and orange blocks make you jump higher.</p>
@@ -36,7 +36,7 @@
       <li><strong>Compare.</strong> It checks each of its plans against each of yours. If nobody gets tagged, it looks up how good the final positions are.</li>
       <li><strong>Outguess.</strong> It works out how a clever opponent would mix their options, and picks the plan that holds up best against that. It also keeps track of how predictable you are. If you have habits, it uses them.</li>
     </ul>
-    <p>Press <kbd>T</kbd> during a match to see this happen. Yellow lines are its own plans and blue lines are the ones it expects from you. The bold ones are the plan it chose and the reply it fears most.</p>
+    <p>Press <kbd>Tab</kbd> during a match to see this happen. Yellow lines are its own plans and blue lines are the ones it expects from you. The bold ones are the plan it chose and the reply it fears most.</p>
 
     <h3>It has studied the map</h3>
     <p>Distance says little in a map full of ledges. So for each map the AI first tried 243 moves from every spot where a player can stand, to learn how long it really takes to get anywhere. From those times it solved the chase as a game between a perfect tagger and a perfect runner. That tells it which places are traps, long before the tagger is near.</p>
@@ -57,10 +57,10 @@
     <p>The steps between them are real. In 60-second matches Normal beat Easy in 23 of 24, Hard beat Normal in 24 of 24, and Insane beat Hard in 20 of 24.</p>
 
     <h2>Planning against learning</h2>
-    <p>Before this AI there was another one: a neural network that learned tag by playing against itself. It is good. It beats Hard in 16 of 24 matches. But the planner on Insane beats it in 32 of 40, and it needs no training on a new map, only a few seconds to study it. The network is part of the desktop version only.</p>
+    <p>Before this AI there was another one: a neural network that learned tag by playing against itself. It is good. It beats Hard in 16 of 24 matches. But the planner on Insane beats it in 32 of 40, and it needs no training on a new map, only a few seconds to study it. The network runs on PyTorch, which doesn’t run in a browser, so it is part of the desktop version only.</p>
 
     <h2>How it runs in the browser</h2>
-    <p>The original is written in Python with pygame. For this page I moved the physics, the rules and the planner to plain JavaScript. A test plays the same random key presses through both versions, and over 288,000 steps the players never ended up in different places. The study of each map is done in advance and comes as a file of at most 300 KB.</p>
+    <p>The game above is the same Python code as the desktop version. <a href="https://pyodide.org/">Pyodide</a> runs Python itself in the browser, together with pygame and NumPy, and a small launcher calls the game once per frame. That is why it downloads about 13 MB before it starts. The study of each map is done in advance and comes with the game.</p>
   </main>
 </body>
 </html>

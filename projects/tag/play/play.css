@@ -1,75 +1,18 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10111c; }
+body { display: grid; place-items: center; color: #f4f4fa; font: 1rem/1.4 ui-sans-serif, system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+/* The box is exactly the picture, so that the mouse lands where it points. SDL sets a size of its own; this wins. */
+canvas { display: block; width: min(100vw, 100vh * 16 / 9) !important; height: min(100vh, 100vw * 9 / 16) !important; outline: none; touch-action: none; }
 
-html, body { margin: 0; height: 100%; overflow: hidden; background: #181a30; }
-body { color: #f4f4fa; font: 1rem/1.35 ui-rounded, ui-sans-serif, system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
-canvas { position: fixed; inset: 0; display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+#cover { position: fixed; inset: 0; display: grid; place-content: end center; justify-items: center; gap: 0.6rem; padding: 1rem 1rem 9vh; text-align: center; background: linear-gradient(rgba(16, 17, 28, 0.15), rgba(16, 17, 28, 0.85)), url("../tag.png") center / cover; }
+p { margin: 0; text-shadow: 0 1px 6px #10111c; }
+button { border: 1px solid #ffd65c; border-radius: 8px; color: #181a30; font: inherit; cursor: pointer; }
+#play { padding: 0.6rem 2.6rem; background: #ffd65c; font-size: 1.25rem; font-weight: 700; }
+#play:hover { background: #ffe28a; }
+#play:disabled { opacity: 0.6; cursor: default; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* ---------------------------------------------------------------- during a match */
-#hud { position: fixed; inset: 0; padding: 0.6rem; pointer-events: none; font-variant-numeric: tabular-nums; }
-#hud > div { position: absolute; }
-.who, .clock { padding: 0.45rem 0.8rem; border-radius: 10px; background: rgba(16, 18, 30, 0.8); }
-.who { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; width: min(13.5rem, 33vw); border: 2px solid transparent; }
-.who:first-child { left: 0.6rem; }
-.who:nth-child(3) { right: 0.6rem; }
-.who.it { border-color: #ff5c5c; }
-.who b { color: var(--c); white-space: nowrap; }
-.who.it strong { color: #ff5c5c; }
-.who span { grid-column: 1 / -1; color: #a6aabe; font-size: 0.85rem; }
-.who i { grid-column: 1 / -1; height: 5px; margin-top: 0.25rem; border-radius: 3px; background: linear-gradient(#ff5c5c, #ff5c5c) left / calc(var(--share, 0) * 100%) 100% no-repeat #30344a; }
-.clock { left: 50%; transform: translateX(-50%); text-align: center; }
-.clock b { display: block; font-size: 1.9rem; line-height: 1.05; }
-.clock.late b { color: #ff5c5c; }
-.clock span { color: #a6aabe; font-size: 0.8rem; white-space: nowrap; }
-.tools { left: 50%; bottom: 0.6rem; transform: translateX(-50%); display: flex; gap: 0.5rem; }
-.tools button { pointer-events: auto; padding: 0.35rem 0.8rem; font-size: 0.85rem; white-space: nowrap; }
-.tools button[aria-pressed="true"] { border-color: #ffd65c; color: #ffd65c; }
-
-#big { position: fixed; inset: 26% 0 auto; margin: 0; text-align: center; white-space: pre-line; font-size: clamp(1.1rem, 3.4vw, 2.1rem); text-shadow: 0 2px 0 #08090f; pointer-events: none; }
-#big::first-line { color: #ffd65c; font-size: 3em; font-weight: 700; line-height: 1.1; }
-
-#touch { position: fixed; inset: auto 0.7rem 0.7rem; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
-#touch div { display: flex; gap: 0.5rem; }
-#touch button { width: clamp(3.1rem, 14vmin, 5rem); aspect-ratio: 1; padding: 0; border-radius: 50%; background: rgba(16, 18, 30, 0.6); font-size: 1.2rem; pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
-#touch button.on { background: rgba(255, 214, 92, 0.5); }
-#hud.touch .tools { top: 4.9rem; bottom: auto; }
-
-/* ---------------------------------------------------------------- menus */
-#menu { position: fixed; inset: 0; display: grid; overflow: auto; padding: 0.8rem; background: rgba(10, 11, 20, 0.82); text-align: center; }
-form, #panel { width: min(34rem, 100%); margin: auto; }
-h1, h2 { margin: 0; color: #ffd65c; line-height: 1.05; font-weight: 800; }
-h1 { font-size: clamp(2.2rem, 9vh, 4.5rem); }
-h2 { font-size: clamp(1.6rem, 7vh, 3rem); }
-p { margin: 0.3rem 0; }
-fieldset { display: flex; justify-content: center; gap: 0.5rem; margin: 0.8rem 0; padding: 0; border: 0; }
-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.kinds input { position: absolute; opacity: 0; }
-.kinds span { display: block; padding: 0.5rem 0.9rem; border: 1px solid #565b78; border-radius: 8px; background: rgba(16, 18, 30, 0.8); cursor: pointer; }
-.kinds :checked + span { border-color: #ffd65c; color: #ffd65c; background: rgba(255, 214, 92, 0.14); }
-.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1.4rem; text-align: left; }
-.rows label { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
-@media (max-width: 30rem) {
-  .rows { grid-template-columns: 1fr; }
-  .kinds span { padding: 0.5rem 0.6rem; }
-  .who { padding: 0.35rem 0.5rem; font-size: 0.8rem; }
-  .who span { font-size: 0.72rem; }
-}
-select, button { min-height: 2.1rem; border: 1px solid #565b78; border-radius: 8px; background: #181b2c; color: inherit; font: inherit; cursor: pointer; }
-select { min-width: 7.5rem; padding: 0 0.5rem; }
-button { padding: 0.45rem 1.1rem; }
-button:hover, select:hover, .kinds span:hover { border-color: #a6aabe; }
-.go { margin: 0.5rem 0; padding: 0.55rem 3rem; border-color: #ffd65c; background: #ffd65c; color: #181a30; font-size: 1.25rem; font-weight: 700; }
-.go:hover { background: #ffe28a; }
-#about { min-height: 2.7em; margin-top: 0.7rem; color: #c3c6d8; font-size: 0.92rem; }
-.checks { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1.2rem; font-size: 0.92rem; }
-.checks .quiet { min-height: 0; padding: 0.25rem 0.8rem; font-size: inherit; }
-input[type="checkbox"] { accent-color: #ffd65c; }
-:is(a, button, select, input):focus-visible, .kinds :focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
-#panel table { margin: 0.8rem auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-#panel th, #panel td { padding: 0.25rem 0.9rem; text-align: right; font-weight: 500; }
-#panel tbody th { color: #a6aabe; text-align: left; }
-.blue { color: #6aa6ff; }
-.green { color: #50ff50; }
-/* In a small frame the settings scroll, and Play stays in reach. */
-@media (max-height: 26rem) { .go { position: sticky; bottom: 0; box-shadow: 0 0 0 0.4rem rgba(10, 11, 20, 0.85); } }
+#touch { position: fixed; inset: auto 0.6rem 0.6rem; display: flex; align-items: end; gap: 0.5rem; pointer-events: none; }
+#touch button { width: clamp(2.9rem, 14vmin, 5rem); aspect-ratio: 1; padding: 0; border-color: #565b78; border-radius: 50%; background: rgba(16, 18, 30, 0.6); color: #f4f4fa; pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
+#touch [data-code="Escape"] { margin-inline: auto; width: 2.6rem; }
